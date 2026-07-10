@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Otopark Seçimi</title>
+<style>
+  :root{
+    --deep: #0b2e3d;
+    --deep2: #103e52;
+    --sand: #f6f1e7;
+    --coral: #e2703a;
+    --line: rgba(246,241,231,0.14);
+    --muted: #9fb8c2;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    min-height:100vh;
+    background: radial-gradient(1200px 600px at 50% -10%, #123f52 0%, var(--deep) 55%, #071c26 100%);
+    font-family: 'Georgia', 'Iowan Old Style', serif;
+    color: var(--sand);
+    padding: 28px 16px 60px;
+  }
+  .wrap{max-width:480px;margin:0 auto;}
+  .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:.18em;
+    font-size:11px;
+    color: var(--muted);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    text-align:center;
+    margin-bottom:6px;
+  }
+  h1{
+    font-size: 26px;
+    text-align:center;
+    margin: 0 0 6px;
+    font-weight: 500;
+    letter-spacing:.01em;
+  }
+  .sub{
+    text-align:center;
+    color: var(--muted);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 14px;
+    line-height:1.5;
+    margin: 0 0 28px;
+    padding: 0 8px;
+  }
+  .disclaimer{
+    text-align:center;
+    color: var(--sand);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 12.5px;
+    line-height:1.5;
+    margin: -8px 0 26px;
+    padding: 10px 14px;
+    background: rgba(246,241,231,0.07);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  .list{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .dropoff-label{
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 11px;
+    text-transform:uppercase;
+    letter-spacing:.14em;
+    color: var(--coral);
+    margin: 0 0 8px 2px;
+    font-weight:600;
+  }
+  a.dropoff-top{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    text-decoration:none;
+    color: var(--sand);
+  }
+  .dropoff{
+    background: linear-gradient(180deg, rgba(226,112,58,0.16), rgba(226,112,58,0.06));
+    border: 1px solid rgba(226,112,58,0.55);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .dropoff:active{ transform: scale(0.98); }
+  .dropoff-icon{
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--coral);
+    color: var(--deep);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .hint2{
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 12px;
+    color: var(--muted);
+    margin: 4px 0 0;
+    line-height:1.4;
+  }
+  .divider{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin: 22px 0 14px;
+    color: var(--muted);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 11px;
+    text-transform:uppercase;
+    letter-spacing:.12em;
+  }
+  .divider::before, .divider::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background: var(--line);
+  }
+  .call-note{
+    display:block;
+    text-align:center;
+    text-decoration:none;
+    color: var(--coral);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 13px;
+    line-height:1.5;
+    padding: 12px 4px 0;
+    margin-top: 12px;
+    border-top: 1px solid rgba(226,112,58,0.3);
+  }
+  .call-note:active{ opacity: 0.7; }
+  .call-note strong{
+    color: var(--sand);
+  }
+  a.card{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    text-decoration:none;
+    color: var(--sand);
+    background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.015));
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px 18px;
+    transition: transform .15s ease, border-color .15s ease, background .15s ease;
+  }
+  a.card:active{
+    transform: scale(0.98);
+    background: rgba(226,112,58,0.10);
+    border-color: rgba(226,112,58,0.5);
+  }
+  .num{
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--coral);
+    color: var(--coral);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .info{flex:1;min-width:0;}
+  .name{
+    font-size: 17px;
+    margin: 0 0 3px;
+  }
+  .hint{
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .arrow{
+    flex: 0 0 auto;
+    color: var(--coral);
+    font-size: 18px;
+  }
+  .foot{
+    text-align:center;
+    color: var(--muted);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 12px;
+    margin-top: 30px;
+    line-height:1.6;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="eyebrow">Bilgilendirme</div>
+    <h1>Otelimize maalesef araç giremiyor</h1>
+    <p class="sub">En yakın otoparklar aşağıda gibidir. Size en uygun olanı seçin, tıkladığınızda Google Haritalar'da yol tarifi açılır.</p>
+    <p class="disclaimer">Bu otoparklarla herhangi bir anlaşmamız bulunmamaktadır, sadece otelimize yakın oldukları için bilgi amaçlı paylaşılmıştır.</p>
+
+    <div class="list">
+      <a class="card" href="https://www.google.com/maps/search/?api=1&query=36.8532455,28.2706068" target="_blank" rel="noopener">
+        <div class="num">1</div>
+        <div class="info">
+          <p class="name">Çalımlı Otopark</p>
+          <p class="hint">Otele uzaklık: 450 m · 6 dk yürüyüş</p>
+        </div>
+        <div class="arrow">›</div>
+      </a>
+
+      <a class="card" href="https://www.google.com/maps/search/?api=1&query=36.8542223,28.274162&query_place_id=ChIJRfJwRy-9vxQRfk5pZIXXxdM" target="_blank" rel="noopener">
+        <div class="num">2</div>
+        <div class="info">
+          <p class="name">Demirtaş Otopark</p>
+          <p class="hint">Otele uzaklık: 350 m · 5 dk yürüyüş</p>
+        </div>
+        <div class="arrow">›</div>
+      </a>
+
+      <a class="card" href="https://www.google.com/maps/search/?api=1&query=36.853804,28.276354" target="_blank" rel="noopener">
+        <div class="num">3</div>
+        <div class="info">
+          <p class="name">Başkent Otopark</p>
+          <p class="hint">Otele uzaklık: 400 m · 5 dk yürüyüş</p>
+        </div>
+        <div class="arrow">›</div>
+      </a>
+
+      <a class="card" href="https://www.google.com/maps/search/?api=1&query=36.8542305,28.2800263&query_place_id=ChIJj7rK5ui9vxQRLwnzen_plzA" target="_blank" rel="noopener">
+        <div class="num">4</div>
+        <div class="info">
+          <p class="name">Netsel Marina Otopark</p>
+          <p class="hint">Otele uzaklık: 750 m · 10 dk yürüyüş</p>
+        </div>
+        <div class="arrow">›</div>
+      </a>
+    </div>
+
+    <div class="divider"><span>bavulunuz çoksa buraya bırakabilirsiniz</span></div>
+
+    <div class="dropoff-label">Önce buraya gelin</div>
+    <div class="dropoff">
+      <a class="dropoff-top" href="https://www.google.com/maps/search/?api=1&query=36.8513311,28.2734237" target="_blank" rel="noopener">
+        <div class="dropoff-icon">✓</div>
+        <div class="info">
+          <p class="name">Bavul İndirme Noktası</p>
+          <p class="hint">Dost Kebap önü · Tek şerit, kısa süre durabilirsiniz</p>
+          <p class="hint2">Personelimiz bavullarınızı alır, siz aracınızla otoparka geçersiniz</p>
+        </div>
+        <div class="arrow">›</div>
+      </a>
+      <a class="call-note" href="tel:+905071730048">
+        Bu işlem için 5-10 dakika önceden bizi aramanız gerekir → <strong>+90 507 173 00 48</strong>
+      </a>
+    </div>
+
+  </div>
+</body>
+</html>
